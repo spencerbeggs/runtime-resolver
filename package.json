@@ -37,9 +37,9 @@
 	},
 	"devDependencies": {
 		"@effected/plugin": "catalog:effected",
-		"@okfit/plugin": "^0.6.0",
-		"@savvy-web/silk": "^5.1.11",
-		"@vitest-agent/plugin": "^6.2.2",
+		"@okfit/plugin": "^0.6.1",
+		"@savvy-web/silk": "^5.1.12",
+		"@vitest-agent/plugin": "^6.2.3",
 		"runtime-resolver": "workspace:*"
 	},
 	"engines": {
