@@ -1,5 +1,13 @@
 # runtime-resolver
 
+## 1.0.42
+
+### Dependencies
+
+| Dependency | Type | Action | From | To |
+| --- | --- | --- | --- | --- |
+| @effected/runtimes | dependency | updated | ^0.19.4 | ^0.19.5 |
+
 ## 1.0.41
 
 ### Dependencies
