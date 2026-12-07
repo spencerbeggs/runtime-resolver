@@ -1,5 +1,21 @@
 # runtime-resolver
 
+## 1.0.45
+
+### Dependencies
+
+| Dependency | Type | Action | From | To |
+| --- | --- | --- | --- | --- |
+| effect | dependency | updated | 4.2.0 | 4.2.1 |
+
+[#374][#374]
+
+### Thanks
+
+Thanks to [@spencerbeggs](https://github.com/apps/spencerbeggs) for their contributions!
+
+[#374]: https://github.com/spencerbeggs/runtime-resolver/pull/374
+
 ## 1.0.44
 
 ### Dependencies
