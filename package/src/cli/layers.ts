@@ -1,4 +1,4 @@
-import { BunResolver, DenoResolver, GitHubAuth, GitHubClient, NodeResolver } from "@effected/runtimes";
+import { BunResolver, DenoResolver, GitHubAuth, GitHubReleaseFeed, NodeResolver } from "@effected/runtimes";
 import type { Redacted } from "effect";
 import { Effect, FileSystem, Layer, Option, Path, Stdio, Terminal } from "effect";
 import { FetchHttpClient } from "effect/http";
@@ -14,13 +14,13 @@ const httpClient = FetchHttpClient.layer;
  * Choose the GitHub credential wiring.
  *
  * With `--token`, authenticate with the supplied PAT over `fetch`. Without one,
- * `GitHubClient.layerDefault` pre-wires environment-detected auth
+ * `GitHubReleaseFeed.layerDefault` pre-wires environment-detected auth
  * (`GITHUB_PERSONAL_ACCESS_TOKEN` → `GITHUB_TOKEN` → anonymous) over `fetch`.
  */
-export const githubClientFor = (token: Option.Option<Redacted.Redacted<string>>): Layer.Layer<GitHubClient> =>
+export const githubClientFor = (token: Option.Option<Redacted.Redacted<string>>): Layer.Layer<GitHubReleaseFeed> =>
 	Option.match(token, {
-		onNone: () => GitHubClient.layerDefault,
-		onSome: (pat) => GitHubClient.layer.pipe(Layer.provide(Layer.mergeAll(GitHubAuth.token(pat), httpClient))),
+		onNone: () => GitHubReleaseFeed.layerDefault,
+		onSome: (pat) => GitHubReleaseFeed.layer.pipe(Layer.provide(Layer.mergeAll(GitHubAuth.token(pat), httpClient))),
 	});
 
 /**
@@ -31,7 +31,7 @@ export const githubClientFor = (token: Option.Option<Redacted.Redacted<string>>)
  * flag-gated branch of the handler, never merged. The kit's live layers
  * acquire lazily — the feed is fetched by the first `resolve`, not at
  * acquisition — so the branch gating is what keeps a runtime nobody asked for
- * out of the run: its resolver, its `GitHubClient`, and the feed fetch that
+ * out of the run: its resolver, its `GitHubReleaseFeed`, and the feed fetch that
  * would follow are all never reached.
  */
 export interface ResolverLayers {

@@ -112,7 +112,7 @@ const tokenFlag = Flag.optional(
  * The selector is called once per run with the parsed `--offline` flag to pick
  * the layer set (live feeds, or the snapshot-only `.layerOffline`). Each
  * runtime's chosen layer is provided *inside* its flag-gated branch and nowhere
- * else, so an unrequested runtime's layer — and the `GitHubClient` beneath a
+ * else, so an unrequested runtime's layer — and the `GitHubReleaseFeed` beneath a
  * Bun or Deno one — is never built, and no feed it would have fetched is ever
  * reached. Parameterizing the selector is also what lets tests inject
  * `.layerOffline` (or a tripwire that dies if built).

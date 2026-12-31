@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { GitHubClient } from "@effected/runtimes";
+import { GitHubReleaseFeed } from "@effected/runtimes";
 import { Layer, Option, Redacted } from "effect";
 import { githubClientFor, liveResolverLayers, offlineResolverLayers, selectResolverLayers } from "../layers.js";
 
@@ -7,12 +7,12 @@ describe("githubClientFor", () => {
 	it("selects the batteries-included default layer when no token is given", () => {
 		// Reference identity matters: the default layer is a module constant so the
 		// runtime memoizes it to a single build.
-		expect(githubClientFor(Option.none())).toBe(GitHubClient.layerDefault);
+		expect(githubClientFor(Option.none())).toBe(GitHubReleaseFeed.layerDefault);
 	});
 
 	it("selects a distinct token-authenticated layer when a PAT is given", () => {
 		const layer = githubClientFor(Option.some(Redacted.make("ghp_example")));
-		expect(layer).not.toBe(GitHubClient.layerDefault);
+		expect(layer).not.toBe(GitHubReleaseFeed.layerDefault);
 	});
 });
 

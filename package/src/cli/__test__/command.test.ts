@@ -115,7 +115,7 @@ describe("cli", () => {
 	);
 
 	// Regression: an unrequested runtime's layer must never be built. Building a
-	// Bun/Deno layer for a `--node`-only run drags in a `GitHubClient` nothing
+	// Bun/Deno layer for a `--node`-only run drags in a `GitHubReleaseFeed` nothing
 	// will call, and any later strategy that fetches at acquisition would burn
 	// the anon rate limit outright. These tripwire layers die if acquired, so the
 	// run fails should the gating regress.
